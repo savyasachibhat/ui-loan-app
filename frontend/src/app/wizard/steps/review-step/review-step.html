@@ -1,0 +1,75 @@
+<div class="review">
+  <h3>Review your application</h3>
+  <p class="hint">Check everything below, then submit. You can still go back and edit any step.</p>
+
+  <ui-card>
+    <span ui-card-header>Personal details</span>
+    <dl>
+      <dt>Name</dt>
+      <dd>{{ personal.fullName }}</dd>
+      <dt>Date of birth</dt>
+      <dd>{{ personal.dateOfBirth }}</dd>
+      <dt>Email</dt>
+      <dd>{{ personal.email }}</dd>
+      <dt>Phone</dt>
+      <dd>{{ personal.phone }}</dd>
+    </dl>
+  </ui-card>
+
+  <ui-card>
+    <span ui-card-header>Employment</span>
+    <dl>
+      <dt>Type</dt>
+      <dd><ui-badge tone="info">{{ employmentTypeLabels[employment.employmentType] }}</ui-badge></dd>
+      @if (employment.employmentType === 'salaried') {
+        <dt>Company</dt>
+        <dd>{{ employment.companyName }}</dd>
+        <dt>Monthly salary</dt>
+        <dd>₹{{ employment.monthlySalary }}</dd>
+      }
+      @if (employment.employmentType === 'self-employed') {
+        <dt>Business</dt>
+        <dd>{{ employment.businessName }}</dd>
+        <dt>PAN</dt>
+        <dd>{{ employment.panNumber }}</dd>
+        <dt>Annual turnover</dt>
+        <dd>₹{{ employment.annualTurnover }}</dd>
+      }
+    </dl>
+  </ui-card>
+
+  <ui-card>
+    <span ui-card-header>Loan</span>
+    <dl>
+      <dt>Type</dt>
+      <dd><ui-badge tone="info">{{ loanTypeLabels[loan.loanType] }}</ui-badge></dd>
+      <dt>Amount</dt>
+      <dd>₹{{ loan.loanAmount }}</dd>
+      @if (loan.loanType === 'personal') {
+        <dt>Purpose</dt>
+        <dd>{{ loan.purpose }}</dd>
+      }
+      @if (loan.loanType === 'home') {
+        <dt>Property value</dt>
+        <dd>₹{{ loan.propertyValue }}</dd>
+        <dt>Down payment</dt>
+        <dd>₹{{ loan.downPayment }}</dd>
+      }
+      @if (loan.loanType === 'vehicle') {
+        <dt>Vehicle type</dt>
+        <dd>{{ loan.vehicleType }}</dd>
+        <dt>On-road price</dt>
+        <dd>₹{{ loan.onRoadPrice }}</dd>
+      }
+    </dl>
+  </ui-card>
+
+  <ui-card>
+    <span ui-card-header>Documents</span>
+    <ul class="document-list">
+      @for (doc of documents; track $index) {
+        <li>{{ documentTypeLabels[doc.documentType] }}: {{ doc.referenceNumber }}</li>
+      }
+    </ul>
+  </ui-card>
+</div>

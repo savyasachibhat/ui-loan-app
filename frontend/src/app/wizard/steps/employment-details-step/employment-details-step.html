@@ -1,0 +1,99 @@
+<div [formGroup]="group()">
+  <h3>Employment details</h3>
+
+  <div class="field">
+    <label>Employment type</label>
+    <div class="radio-group">
+      @for (type of employmentTypes; track type) {
+        <label>
+          <input type="radio" formControlName="employmentType" [value]="type" />
+          {{ employmentTypeLabels[type] }}
+        </label>
+      }
+    </div>
+  </div>
+
+  @if (group().get('employmentType')!.value === 'salaried') {
+    <div class="field">
+      <label for="companyName">Company name</label>
+      <input
+        id="companyName"
+        type="text"
+        formControlName="companyName"
+        [class.invalid]="group().get('companyName')!.invalid && group().get('companyName')!.touched"
+      />
+      @if (group().get('companyName')!.touched && group().get('companyName')!.hasError('required')) {
+        <span class="error">Company name is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="monthlySalary">Monthly salary (₹)</label>
+      <input
+        id="monthlySalary"
+        type="number"
+        formControlName="monthlySalary"
+        [class.invalid]="group().get('monthlySalary')!.invalid && group().get('monthlySalary')!.touched"
+      />
+      @if (group().get('monthlySalary')!.touched && group().get('monthlySalary')!.hasError('required')) {
+        <span class="error">Monthly salary is required.</span>
+      }
+      @if (group().get('monthlySalary')!.touched && group().get('monthlySalary')!.hasError('min')) {
+        <span class="error">Monthly salary must be greater than zero.</span>
+      }
+    </div>
+  }
+
+  @if (group().get('employmentType')!.value === 'self-employed') {
+    <div class="field">
+      <label for="businessName">Business name</label>
+      <input
+        id="businessName"
+        type="text"
+        formControlName="businessName"
+        [class.invalid]="group().get('businessName')!.invalid && group().get('businessName')!.touched"
+      />
+      @if (group().get('businessName')!.touched && group().get('businessName')!.hasError('required')) {
+        <span class="error">Business name is required.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="panNumber">PAN number</label>
+      <input
+        id="panNumber"
+        type="text"
+        formControlName="panNumber"
+        placeholder="e.g. ABCDE1234F"
+        style="text-transform: uppercase;"
+        [class.invalid]="group().get('panNumber')!.invalid && group().get('panNumber')!.touched"
+      />
+      @if (group().get('panNumber')!.touched && group().get('panNumber')!.hasError('required')) {
+        <span class="error">PAN number is required for a self-employed applicant.</span>
+      }
+      @if (group().get('panNumber')!.touched && group().get('panNumber')!.hasError('panFormat')) {
+        <span class="error">Enter a valid PAN (5 letters, 4 digits, 1 letter - e.g. ABCDE1234F).</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="annualTurnover">Annual turnover (₹)</label>
+      <input
+        id="annualTurnover"
+        type="number"
+        formControlName="annualTurnover"
+        [class.invalid]="group().get('annualTurnover')!.invalid && group().get('annualTurnover')!.touched"
+      />
+      @if (group().get('annualTurnover')!.touched && group().get('annualTurnover')!.hasError('required')) {
+        <span class="error">Annual turnover is required.</span>
+      }
+    </div>
+  }
+
+  @if (group().get('employmentType')!.value === 'unemployed') {
+    <p class="hint">
+      No income details needed - loan amounts for applicants without current employment are
+      capped lower (see the next step).
+    </p>
+  }
+</div>

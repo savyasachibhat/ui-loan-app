@@ -1,0 +1,58 @@
+.wizard {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.progress {
+  display: flex;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  gap: 0.25rem;
+}
+
+.progress li {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #94a3b8;
+  border-bottom: 3px solid #e2e8f0;
+}
+
+.progress li.done {
+  color: #16a34a;
+  border-bottom-color: #16a34a;
+}
+
+.progress li.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+.progress li.clickable {
+  cursor: pointer;
+}
+
+.step-card {
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.success-card {
+  display: block;
+  text-align: center;
+}
+
+.success-card ui-button {
+  margin-top: 1rem;
+}

@@ -1,0 +1,43 @@
+<div>
+  <h3>Identity documents</h3>
+  <p class="hint">At least one document is required - add more if you'd like.</p>
+
+  @for (doc of array().controls; track $index; let i = $index) {
+    <div class="document-row" [formGroup]="asGroup(doc)">
+      <div class="field">
+        <label [for]="'documentType-' + i">Document type</label>
+        <select [id]="'documentType-' + i" formControlName="documentType">
+          @for (type of documentTypes; track type) {
+            <option [value]="type">{{ documentTypeLabels[type] }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label [for]="'referenceNumber-' + i">Reference number</label>
+        <input
+          [id]="'referenceNumber-' + i"
+          type="text"
+          formControlName="referenceNumber"
+          [class.invalid]="asGroup(doc).get('referenceNumber')!.invalid && asGroup(doc).get('referenceNumber')!.touched"
+        />
+        @if (asGroup(doc).get('referenceNumber')!.touched && asGroup(doc).get('referenceNumber')!.hasError('required')) {
+          <span class="error">Reference number is required.</span>
+        }
+        @if (asGroup(doc).get('referenceNumber')!.touched && asGroup(doc).get('referenceNumber')!.hasError('minlength')) {
+          <span class="error">Reference number looks too short.</span>
+        }
+      </div>
+
+      @if (array().length > 1) {
+        <ui-button variant="ghost" size="sm" (click)="removeDocument.emit(i)">Remove</ui-button>
+      }
+    </div>
+  }
+
+  @if (array().hasError('minDocuments')) {
+    <p class="error">At least one document is required.</p>
+  }
+
+  <ui-button variant="secondary" size="sm" (click)="addDocument.emit()">Add another document</ui-button>
+</div>

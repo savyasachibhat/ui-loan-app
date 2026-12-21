@@ -1,0 +1,60 @@
+<div class="wizard">
+  @if (submittedApplicationId(); as applicationId) {
+    <ui-card class="success-card">
+      <span ui-card-header>Application submitted</span>
+      <p>
+        Your reference number is <ui-badge tone="success">{{ applicationId }}</ui-badge>. We've
+        made it up for this demo, but this is exactly where a real confirmation ID would appear.
+      </p>
+      <ui-button variant="primary" (click)="startNewApplication()">Start a new application</ui-button>
+    </ui-card>
+  } @else {
+    <ol class="progress">
+      @for (step of steps; track step.key; let i = $index) {
+        <li
+          [class.active]="i === currentStepIndex()"
+          [class.done]="i < currentStepIndex()"
+          [class.clickable]="i <= currentStepIndex()"
+          (click)="goToStep(i)"
+        >
+          {{ step.label }}
+        </li>
+      }
+    </ol>
+
+    <ui-card class="step-card">
+      @switch (steps[currentStepIndex()].key) {
+        @case ('personal') {
+          <app-personal-details-step [group]="personalGroup" />
+        }
+        @case ('employment') {
+          <app-employment-details-step [group]="employmentGroup" />
+        }
+        @case ('loan') {
+          <app-loan-details-step [group]="loanGroup" [maxLoanAmount]="maxLoanAmount" />
+        }
+        @case ('documents') {
+          <app-documents-step
+            [array]="documentsArray"
+            (addDocument)="addDocument()"
+            (removeDocument)="removeDocument($event)"
+          />
+        }
+        @case ('review') {
+          <app-review-step [form]="form" />
+        }
+      }
+    </ui-card>
+
+    <div class="actions">
+      @if (currentStepIndex() > 0) {
+        <ui-button variant="secondary" (click)="goBack()">Back</ui-button>
+      }
+      @if (steps[currentStepIndex()].key !== 'review') {
+        <ui-button variant="primary" (click)="goNext()">Next</ui-button>
+      } @else {
+        <ui-button variant="primary" [loading]="isSubmitting()" (click)="submit()">Submit application</ui-button>
+      }
+    </div>
+  }
+</div>

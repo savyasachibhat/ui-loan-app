@@ -1,0 +1,99 @@
+<div [formGroup]="group()">
+  <h3>Loan details</h3>
+
+  <div class="field">
+    <label>Loan type</label>
+    <div class="radio-group">
+      @for (type of loanTypes; track type) {
+        <label>
+          <input type="radio" formControlName="loanType" [value]="type" />
+          {{ loanTypeLabels[type] }}
+        </label>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="loanAmount">Loan amount (₹)</label>
+    <input
+      id="loanAmount"
+      type="number"
+      formControlName="loanAmount"
+      [class.invalid]="group().get('loanAmount')!.invalid && group().get('loanAmount')!.touched"
+    />
+    <span class="hint">Maximum for your employment type: ₹{{ maxLoanAmount() | number }}</span>
+    @if (group().get('loanAmount')!.touched && group().get('loanAmount')!.hasError('required')) {
+      <span class="error">Loan amount is required.</span>
+    }
+    @if (group().get('loanAmount')!.getError('maxLoanAmount'); as err) {
+      <span class="error">Loan amount can't exceed ₹{{ err.max | number }} for this employment type.</span>
+    }
+  </div>
+
+  @if (group().get('loanType')!.value === 'personal') {
+    <div class="field">
+      <label for="purpose">Purpose</label>
+      <input
+        id="purpose"
+        type="text"
+        formControlName="purpose"
+        placeholder="e.g. Wedding expenses, medical costs"
+        [class.invalid]="group().get('purpose')!.invalid && group().get('purpose')!.touched"
+      />
+      @if (group().get('purpose')!.touched && group().get('purpose')!.hasError('required')) {
+        <span class="error">Tell us what the loan is for.</span>
+      }
+    </div>
+  }
+
+  @if (group().get('loanType')!.value === 'home') {
+    <div class="field">
+      <label for="propertyValue">Property value (₹)</label>
+      <input
+        id="propertyValue"
+        type="number"
+        formControlName="propertyValue"
+        [class.invalid]="group().get('propertyValue')!.invalid && group().get('propertyValue')!.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label for="downPayment">Down payment (₹)</label>
+      <input
+        id="downPayment"
+        type="number"
+        formControlName="downPayment"
+        [class.invalid]="group().get('downPayment')!.invalid && group().get('downPayment')!.touched"
+      />
+      @if (group().getError('minDownPayment'); as err) {
+        <span class="error">
+          Down payment must be at least {{ err.minPercent }}% of the property value
+          (₹{{ err.requiredDownPayment | number }}).
+        </span>
+      }
+    </div>
+  }
+
+  @if (group().get('loanType')!.value === 'vehicle') {
+    <div class="field">
+      <label for="vehicleType">Vehicle type</label>
+      <input
+        id="vehicleType"
+        type="text"
+        formControlName="vehicleType"
+        placeholder="e.g. Two-wheeler, hatchback, SUV"
+        [class.invalid]="group().get('vehicleType')!.invalid && group().get('vehicleType')!.touched"
+      />
+    </div>
+
+    <div class="field">
+      <label for="onRoadPrice">On-road price (₹)</label>
+      <input
+        id="onRoadPrice"
+        type="number"
+        formControlName="onRoadPrice"
+        [class.invalid]="group().get('onRoadPrice')!.invalid && group().get('onRoadPrice')!.touched"
+      />
+    </div>
+  }
+</div>

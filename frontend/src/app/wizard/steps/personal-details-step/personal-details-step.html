@@ -1,0 +1,73 @@
+<div [formGroup]="group()">
+  <h3>Personal details</h3>
+
+  <div class="field">
+    <label for="fullName">Full name</label>
+    <input
+      id="fullName"
+      type="text"
+      formControlName="fullName"
+      [class.invalid]="group().get('fullName')!.invalid && group().get('fullName')!.touched"
+    />
+    @if (group().get('fullName')!.touched && group().get('fullName')!.hasError('required')) {
+      <span class="error">Full name is required.</span>
+    }
+    @if (group().get('fullName')!.touched && group().get('fullName')!.hasError('minlength')) {
+      <span class="error">Full name must be at least 3 characters.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="dateOfBirth">Date of birth</label>
+    <input
+      id="dateOfBirth"
+      type="date"
+      formControlName="dateOfBirth"
+      [class.invalid]="group().get('dateOfBirth')!.invalid && group().get('dateOfBirth')!.touched"
+    />
+    @if (group().get('dateOfBirth')!.touched && group().get('dateOfBirth')!.hasError('required')) {
+      <span class="error">Date of birth is required.</span>
+    }
+    @if (group().get('dateOfBirth')!.getError('minAge'); as err) {
+      <span class="error">
+        You must be at least {{ err.requiredAge }} years old (you are {{ err.actualAge }}).
+      </span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="email">Email address</label>
+    <input
+      id="email"
+      type="email"
+      formControlName="email"
+      [class.invalid]="group().get('email')!.invalid && group().get('email')!.touched"
+    />
+    @if (group().get('email')!.pending) {
+      <span class="hint">Checking whether this email already has an application…</span>
+    } @else if (group().get('email')!.touched && group().get('email')!.hasError('required')) {
+      <span class="error">Email is required.</span>
+    } @else if (group().get('email')!.touched && group().get('email')!.hasError('email')) {
+      <span class="error">Enter a valid email address.</span>
+    } @else if (group().get('email')!.hasError('emailAlreadyApplied')) {
+      <span class="error">This email already has a pending application.</span>
+    }
+  </div>
+
+  <div class="field">
+    <label for="phone">Phone number</label>
+    <input
+      id="phone"
+      type="text"
+      formControlName="phone"
+      placeholder="e.g. 9876543210"
+      [class.invalid]="group().get('phone')!.invalid && group().get('phone')!.touched"
+    />
+    @if (group().get('phone')!.touched && group().get('phone')!.hasError('required')) {
+      <span class="error">Phone number is required.</span>
+    }
+    @if (group().get('phone')!.touched && group().get('phone')!.hasError('pattern')) {
+      <span class="error">Enter a valid 10-digit Indian mobile number.</span>
+    }
+  </div>
+</div>
